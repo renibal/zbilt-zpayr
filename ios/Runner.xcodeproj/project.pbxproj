@@ -588,10 +588,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "4EB9200065000D44DE8A75A699D1A962FC2160DA";
 				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = 82S4XNMFPZ;
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zpayr;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "zpayr Store Profile";
 				PRODUCT_BUNDLE_IDENTIFIER = com.zbilt.zpayr;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";

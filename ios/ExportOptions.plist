@@ -11,10 +11,10 @@
 	<key>provisioningProfiles</key>
 	<dict>
 		<key>com.zbilt.zpayr</key>
-		<string>zpayr</string>
+		<string>zpayr Store Profile</string>
 	</dict>
 	<key>signingCertificate</key>
-	<string>Apple Distribution</string>
+	<string>4EB9200065000D44DE8A75A699D1A962FC2160DA</string>
 	<key>signingStyle</key>
 	<string>manual</string>
 	<key>stripSwiftSymbols</key>
