@@ -1,0 +1,101 @@
+name: zpayr
+description: "zpayr — turn your IBAN into a scan-to-pay QR code and get paid by standard SEPA bank transfer, without card-network fees."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Material and Cupertino widgets (moved out of the Flutter SDK)
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
+
+  # Localization
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+
+  # State management
+  provider: ^6.1.6
+
+  # Local persistence
+  shared_preferences: ^2.5.6
+  # Bank account details are financial data — kept in the platform
+  # Keychain/Keystore, not plain SharedPreferences.
+  # 11.x needs Android minSdk 24+ and reads data written by 10.x.
+  flutter_secure_storage: ^11.2.0
+
+  # EPC069-12 ("GiroCode" / SEPA credit transfer) QR rendering
+  qr_flutter: ^4.1.0
+
+  # Unique ids for usage log entries
+  uuid: ^4.7.0
+
+  # Opening legal pages (Privacy / Terms / Imprint) in the browser
+  url_launcher: ^6.3.3
+
+  # Reading the app version/build at runtime (shown on the Settings page)
+  package_info_plus: ^10.2.2
+
+  # Subscriptions / paywall (Pro tier). Android + iOS only.
+  adapty_flutter: ^4.8.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+  # Generates app launcher icons for all platforms from a single source image.
+  flutter_launcher_icons: ^0.14.4
+
+  # Pure-Dart image drawing, used only by tool/generate_icon.dart to build the
+  # source icon — not part of the shipped app.
+  image: ^4.14.0
+
+# App launcher icon configuration. Regenerate with:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    background_color: "#ffffff"
+    theme_color: "#10233f"
+  windows:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    icon_size: 256
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/icon/icon.png
+    - assets/fonts/OFL.txt
+
+  # Bundled, never downloaded at runtime (SIL Open Font License).
+  fonts:
+    - family: Baloo 2
+      fonts:
+        - asset: assets/fonts/Baloo2-400.ttf
+          weight: 400
+        - asset: assets/fonts/Baloo2-500.ttf
+          weight: 500
+        - asset: assets/fonts/Baloo2-600.ttf
+          weight: 600
+        - asset: assets/fonts/Baloo2-700.ttf
+          weight: 700
+        - asset: assets/fonts/Baloo2-800.ttf
+          weight: 800

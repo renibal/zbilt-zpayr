@@ -1,0 +1,257 @@
+<mxfile host="app.diagrams.net" agent="zpayr-docs" version="24.7.0" type="device">
+  <diagram id="screen-flow" name="Screen Flow">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Legend -->
+        <mxCell id="leg0" value="Legend" style="text;html=1;fontStyle=1;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="Screen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="665" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="Payment sheet state" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="180" y="665" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="Start / decision" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="665" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" value="External / outside the app" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="510" y="665" width="180" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Startup -->
+        <mxCell id="start" value="App launch" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="Onboarding&#10;already seen?&#10;(SharedPreferences flag)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="onboarding" value="Onboarding Screen&#10;4-page carousel:&#10;value prop, fixed account,&#10;generate a code, free vs Pro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="280" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Main Shell: bottom-nav host -->
+        <mxCell id="mainshell" value="Main Shell&#10;(BottomAppBar: Übersicht / Mehr,&#10;docked FloatingActionButton = scan button)&#10;Kunden tab exists (customers_screen.dart) but is not wired in yet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="40" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Bottom-nav tabs -->
+        <mxCell id="home" value="Übersicht tab (Home Screen)&#10;(receiving account, switch between two + last code&#10;(live QR) + full transaction history — no&#10;payment-creation UI here)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="160" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="settings" value="Mehr tab (Settings Screen)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="320" y="270" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="bankaccount" value="Bank Account Screen (up to 2)&#10;(holder name, IBAN, BIC, nickname, remove&#10;— the only place these change)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="400" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="legal" value="Legal &amp; Fees Screen&#10;(guidance, not legal advice)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="500" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="paywall" value="Paywall Screen&#10;(zpayr Pro upsell,&#10;Adapty products, restore)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="600" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Payment sheet flow -->
+        <mxCell id="sheet_form" value="Payment Sheet — Form&#10;(only editable surface:&#10;amount, reference — EUR only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="150" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sheet_generating" value="Payment Sheet — Generating&#10;(builds EPC069-12 payload)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="150" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sheet_result" value="Payment Sheet — Result&#10;QR code + summary,&#10;New" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="240" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sheet_limit" value="Payment Sheet — Limit reached&#10;(free quota used today)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="360" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="banking_app" value="Payer's banking app&#10;(scans EPC069-12 QR,&#10;pre-fills SEPA transfer)" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="240" width="230" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="start" target="decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="no (first launch)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="decision" target="onboarding">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="decision" target="mainshell">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Get started" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="onboarding" target="mainshell">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e5" value="Mehr tab" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="mainshell" target="settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5b" value="Übersicht tab (default)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="mainshell" target="home">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5e" value="floating scan button&#10;(any tab, no account precondition)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="mainshell" target="sheet_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Add bank account&#10;(if not set up yet)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="home" target="bankaccount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Bank account row" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="settings" target="bankaccount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Legal &amp; fees hints" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="settings" target="legal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="Save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="bankaccount" target="home">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e12" value="Generate&#10;(quota available)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_form" target="sheet_generating">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="Generate&#10;(quota exceeded, free plan)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_form" target="sheet_limit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="sheet_generating" target="sheet_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="See zpayr Pro" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_limit" target="paywall">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="Back" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_limit" target="sheet_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="New" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_result" target="sheet_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="info banner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_result" target="legal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="shown on screen —&#10;payer scans it directly" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="sheet_result" target="banking_app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="purchase / restore success" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="paywall" target="home">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="architecture" name="Architecture and Data Flow">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Column headers -->
+        <mxCell id="h1" value="UI (screens / widgets)" style="text;html=1;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="State (ChangeNotifier providers)" style="text;html=1;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" value="Services (pure logic / SDK wrappers)" style="text;html=1;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="20" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h4" value="Storage / external systems" style="text;html=1;fontStyle=1;fontSize=13;align=center;" vertex="1" parent="1">
+          <mxGeometry x="960" y="20" width="280" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- UI layer -->
+        <mxCell id="ui_home" value="HomeScreen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_sheet" value="PaymentSheet&#10;(form / generating / result / limit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_bank" value="BankAccountScreen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_settings" value="SettingsScreen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_paywall" value="PaywallScreen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_qr" value="QrImageView (qr_flutter)&#10;renders the EPC payload as a QR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Providers -->
+        <mxCell id="p_bank" value="BankAccountProvider" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="80" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_usage" value="UsageProvider" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="150" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_sub" value="SubscriptionProvider&#10;(isPro = real Adapty entitlement&#10;OR debug-only override)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="220" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p_theme" value="ThemeModeProvider&#10;(system / light / dark)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="340" y="290" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Services -->
+        <mxCell id="s_bank" value="BankAccountService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="80" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_usage" value="UsageLimiterService&#10;(3 free / day, 90-day log)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="150" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s_sub" value="SubscriptionService&#10;(Adapty SDK wrapper, Android/iOS;&#10;not started without a real key)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="230" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s_epc" value="EpcQrBuilder + IbanValidator&#10;pure Dart, no Flutter dep&#10;(portable to n8n / backend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="460" width="260" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Storage / external -->
+        <mxCell id="x_keychain" value="flutter_secure_storage&#10;(OS Keychain / Keystore)&#10;holderName, IBAN, BIC, label" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="70" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x_prefs" value="SharedPreferences&#10;zpayr.usage.log.v1&#10;(rolling 90-day generation log)" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="150" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x_prefs_theme" value="SharedPreferences&#10;zpayr.theme_mode" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="360" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x_adapty" value="Adapty SDK" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="230" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x_store" value="App Store / Play Store&#10;billing (fixed-price&#10;Pro subscription)" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="980" y="290" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edges: UI <-> Providers -->
+        <mxCell id="a1" value="watch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_home" target="p_bank"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" value="watch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_home" target="p_usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" value="watch isPro" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_home" target="p_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a4" value="read account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_sheet" target="p_bank"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a5" value="canGenerate /&#10;recordGeneration" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_sheet" target="p_usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a6" value="read isPro" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_sheet" target="p_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a7" value="save(account)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_bank" target="p_bank"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a8" value="restore()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_settings" target="p_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a9" value="purchase / restore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_paywall" target="p_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a10" value="setMode() / watch&#10;(MaterialApp.themeMode,&#10;in main.dart)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_settings" target="p_theme"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Edges: Providers -> Services -->
+        <mxCell id="b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="p_bank" target="s_bank"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="p_usage" target="s_usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="p_sub" target="s_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b4" value="(no service layer —&#10;writes shared_preferences directly)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;fontSize=9;" edge="1" parent="1" source="p_theme" target="x_prefs_theme"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Edges: Services -> Storage/external -->
+        <mxCell id="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="s_bank" target="x_keychain"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="s_usage" target="x_prefs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" parent="1" source="s_sub" target="x_adapty"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;" edge="1" parent="1" source="x_adapty" target="x_store"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- QR build path: bypasses providers, pure Dart -->
+        <mxCell id="d1" value="amount, reference" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="ui_sheet" target="s_epc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="d2" value="account (holderName, IBAN, BIC)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="p_bank" target="s_epc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="d3" value="EPC069-12 payload (text)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;" edge="1" parent="1" source="s_epc" target="ui_qr"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

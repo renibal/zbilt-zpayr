@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="2796" viewBox="0 0 1290 2796">
+  <!-- zpayr App Store screenshot placeholder - iPhone 6.7" (1290x2796).
+       Replace with real device-frame screenshots before release. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1290" height="2796" fill="url(#bg)"/>
+  <rect x="80" y="160" width="140" height="140" rx="36" fill="url(#brand)"/>
+  <text x="260" y="255" font-family="Inter, system-ui, sans-serif" font-size="96" font-weight="800" fill="#f8fafc">zpayr</text>
+  <text x="84" y="460" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700" fill="#6366f1">[SCREENSHOT: 01-home]</text>
+  <text x="84" y="540" font-family="Inter, system-ui, sans-serif" font-size="40" fill="#94a3b8">App Store · 6.7" · 1290 x 2796 px · PNG/JPEG</text>
+  <rect x="84" y="640" width="1122" height="2072" rx="48" fill="#111827" stroke="#334155" stroke-width="4"/>
+  <text x="645" y="1680" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="44" fill="#64748b">Frame-Placeholder - echten Screenshot hier ablegen</text>
+</svg>
+

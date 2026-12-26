@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    try {
+      var t = localStorage.getItem('zpayr-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title.privacy">Datenschutzerklärung — zpayr</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n-content.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Zum Inhalt springen</a>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5,30 V20 A15,15 0 0 1 20,5 H30 M70,5 H80 A15,15 0 0 1 95,20 V30 M95,70 V80 A15,15 0 0 1 80,95 H70 M30,95 H20 A15,15 0 0 1 5,80 V70" stroke="var(--secondary)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="15" y="27" width="70" height="46" rx="8" fill="var(--text)"/>
+        <rect x="24" y="36" width="16" height="12" rx="3" fill="var(--secondary)"/>
+        <path d="M26,62 H42" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54,39 H74 L54,61 H74" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">zpayr</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html" data-i18n="nav.home">Start</a>
+      <a href="qr-generator.html" data-i18n="nav.generator">QR-Generator</a>
+      <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+      <select class="language-select" aria-label="Sprache wählen" data-i18n-aria-label="language.label">
+        <option value="de">DE</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="pl">PL</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema umschalten" data-i18n-aria-label="theme.toggleLabel">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="section legal-page">
+    <div class="container legal">
+      <!-- Every [bracketed] field must be filled in, in all three languages, before
+           publishing. Check with: node tool/check_website.js -->
+      <p class="notice legal-locale-notice" data-i18n="legal.notice">Maßgeblich ist die deutsche Fassung.</p>
+      <article lang="de" data-lang-block="de">
+        <h1>Datenschutzerklärung</h1>
+        <p class="legal-meta">Stand: Dezember 2026</p>
+        <h2>1. Verantwortlicher</h2>
+        <p>Verantwortlich für diese Website und die App „zpayr“ ist <strong>René Ibald (zbilt.com)</strong>, Auf’m Hübeling 23, 56330 Kobern-Gondorf, Deutschland, <a href="mailto:info@zbilt.com">info@zbilt.com</a> (siehe <a href="imprint.html">Impressum</a>).</p>
+        <h2>2. Grundsatz</h2>
+        <p>zpayr erzeugt QR-Codes, die eine normale SEPA-Überweisung in der Banking-App des Zahlenden vorausfüllen. Die Überweisung läuft nur zwischen den beteiligten Banken. zpayr ist kein Zahlungsanbieter und erhält weder Geld noch Zahlungsdaten.</p>
+        <h2>3. Website</h2>
+        <h3>3.1 QR-Generator</h3>
+        <p>Ihre Eingaben (Name, IBAN, BIC, Betrag, Verwendungszweck) werden <strong>nur in Ihrem Browser</strong> verarbeitet. Sie werden nicht an uns übertragen und nicht gespeichert.</p>
+        <h3>3.2 Auslieferung und Server-Logfiles</h3>
+        <p>Beim Aufruf der Website werden technisch notwendige Daten verarbeitet: IP-Adresse, Zeitpunkt, aufgerufene Seite, Referrer, Browser und Betriebssystem. Empfänger sind Hostinger (Hosting) und Cloudflare, Inc., USA (Auslieferung und Schutz vor Angriffen); dabei können Daten in die USA übermittelt werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Protokolldaten werden gelöscht, sobald sie für diese Zwecke nicht mehr nötig sind. Für Übermittlungen in die USA ist Cloudflare nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO).</p>
+        <h3>3.3 Schriften und Bibliotheken</h3>
+        <p>Schriften und Programmbibliotheken liegen auf unserer eigenen Website. Es werden dafür keine Verbindungen zu Google oder anderen Drittanbietern aufgebaut.</p>
+        <h3>3.4 Cookies und lokaler Speicher</h3>
+        <p>Wir setzen keine Cookies und verwenden keine Analyse- oder Werbedienste. Wenn Sie das Farbschema umschalten, wird diese Auswahl im lokalen Speicher Ihres Browsers abgelegt (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können sie dort jederzeit löschen.</p>
+        <h3>3.5 Kontakt per E-Mail</h3>
+        <p>Wenn Sie uns schreiben, verarbeiten wir Ihre Angaben zur Beantwortung (Art. 6 Abs. 1 lit. b oder f DSGVO) und löschen sie, sobald sie nicht mehr benötigt werden und keine Aufbewahrungspflicht besteht.</p>
+        <h3>3.6 Unterstützung über PayPal</h3>
+        <p>Die Links zu PayPal übertragen erst dann Daten, wenn Sie sie anklicken. Für die Zahlung ist PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxemburg, verantwortlich. Wir erhalten von PayPal Ihren Namen, Ihre E-Mail-Adresse, den Betrag und eine etwaige Nachricht und verarbeiten sie zur Abwicklung und Buchführung (Art. 6 Abs. 1 lit. b und c DSGVO).</p>
+        <h2>4. App (iOS / Android)</h2>
+        <h3>4.1 Bankverbindung</h3>
+        <p>Kontoinhaber, IBAN, BIC, Bezeichnung und Referenzpräfix von bis zu zwei Konten werden nur auf Ihrem Gerät im geschützten Speicher des Betriebssystems (Keychain / Keystore) gespeichert und nicht an uns gesendet. Sie können sie in der App ändern und löschen. Mit der Deinstallation werden sie unter Android gelöscht. iOS kann Keychain-Einträge nach der Deinstallation behalten; zpayr löscht solche Reste beim ersten Start nach einer Neuinstallation.</p>
+        <h3>4.2 Verlauf</h3>
+        <p>Für die Verlaufsanzeige speichert die App erzeugte Codes (Zeitpunkt, Betrag, Währung, Verwendungszweck, letzte vier Stellen der IBAN) auf Ihrem Gerät. Einträge, die älter als 90 Tage sind, werden beim Erzeugen eines neuen Codes entfernt. Wir erhalten diese Daten nicht.</p>
+        <h3>4.3 Geräte-Backups</h3>
+        <p>Unter Android ist die App vom System-Backup ausgenommen. Unter iOS können App-Daten in Ihrem eigenen Backup (iCloud oder Computer) enthalten sein; darüber entscheiden Sie in den Systemeinstellungen.</p>
+        <h3>4.4 Käufe</h3>
+        <p>Die App bietet derzeit keine Käufe an. Der dafür vorgesehene Dienst (Adapty) ist nicht aktiviert und erhält keine Daten. Vor einer Aktivierung ergänzen wir diese Erklärung.</p>
+        <h3>4.5 App-Stores</h3>
+        <p>Beim Herunterladen verarbeiten Apple bzw. Google Daten in eigener Verantwortung.</p>
+        <h2>5. Ihre Rechte</h2>
+        <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und <strong>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21)</strong>. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77), insbesondere an Ihrem Wohnort (in Österreich: Datenschutzbehörde, Wien). Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz. Es findet keine automatisierte Entscheidungsfindung statt.</p>
+      </article>
+      <article lang="en" data-lang-block="en" hidden>
+        <h1>Privacy policy</h1>
+        <p class="legal-meta">Last updated: December 2026</p>
+        <h2>1. Controller</h2>
+        <p>The controller for this website and the “zpayr” app is <strong>René Ibald (zbilt.com)</strong>, Auf’m Hübeling 23, 56330 Kobern-Gondorf, Germany, <a href="mailto:info@zbilt.com">info@zbilt.com</a> (see <a href="imprint.html">legal notice</a>).</p>
+        <h2>2. Principle</h2>
+        <p>zpayr creates QR codes that pre-fill a normal SEPA transfer in the payer’s banking app. The transfer takes place only between the banks involved. zpayr is not a payment provider and receives neither money nor payment data.</p>
+        <h2>3. Website</h2>
+        <h3>3.1 QR generator</h3>
+        <p>What you enter (name, IBAN, BIC, amount, reference) is processed <strong>only in your browser</strong>. It is not transmitted to us and not stored.</p>
+        <h3>3.2 Delivery and server logs</h3>
+        <p>When you open the website, technically necessary data is processed: IP address, time, page requested, referrer, browser and operating system. Recipients are Hostinger (hosting) and Cloudflare, Inc., USA (delivery and protection from attacks), so data may be transferred to the USA. The legal basis is Art. 6(1)(f) GDPR (secure and stable operation). Log data is deleted once it is no longer needed for these purposes. For transfers to the USA, Cloudflare is certified under the EU-US Data Privacy Framework (Art. 45 GDPR).</p>
+        <h3>3.3 Fonts and libraries</h3>
+        <p>Fonts and program libraries are hosted on our own website. No connections to Google or other third parties are made for them.</p>
+        <h3>3.4 Cookies and local storage</h3>
+        <p>We set no cookies and use no analytics or advertising services. If you switch the colour theme, that choice is kept in your browser’s local storage (Section 25(2) no. 2 TDDDG). You can delete it there at any time.</p>
+        <h3>3.5 Contact by e-mail</h3>
+        <p>If you write to us, we process your details to answer you (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention duty applies.</p>
+        <h3>3.6 Support via PayPal</h3>
+        <p>The PayPal links transfer data only when you click them. PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxembourg, is responsible for the payment. We receive your name, e-mail address, the amount and any message from PayPal and process them for handling and bookkeeping (Art. 6(1)(b) and (c) GDPR).</p>
+        <h2>4. App (iOS / Android)</h2>
+        <h3>4.1 Bank details</h3>
+        <p>Account holder, IBAN, BIC, nickname and reference prefix of up to two accounts are stored only on your device in the operating system’s protected storage (Keychain / Keystore) and are not sent to us. You can change and delete them in the app. On Android they are deleted when you uninstall. iOS may keep Keychain entries after uninstalling; zpayr deletes such leftovers at the first start after a reinstall.</p>
+        <h3>4.2 History</h3>
+        <p>To show your history, the app stores created codes (time, amount, currency, reference, last four characters of the IBAN) on your device. Entries older than 90 days are removed when a new code is created. We do not receive this data.</p>
+        <h3>4.3 Device backups</h3>
+        <p>On Android the app is excluded from system backups. On iOS, app data may be included in your own backup (iCloud or computer); you control this in the system settings.</p>
+        <h3>4.4 Purchases</h3>
+        <p>The app currently offers no purchases. The service intended for them (Adapty) is not activated and receives no data. We will update this policy before activating it.</p>
+        <h3>4.5 App stores</h3>
+        <p>When you download the app, Apple or Google process data under their own responsibility.</p>
+        <h2>5. Your rights</h2>
+        <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and to <strong>object to processing based on legitimate interests (Art. 21)</strong>. You may complain to a data protection authority (Art. 77), in particular where you live. The authority responsible for us is the Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz, Germany. No automated decision-making takes place.</p>
+      </article>
+      <article lang="es" data-lang-block="es" hidden>
+        <h1>Política de privacidad</h1>
+        <p class="legal-meta">Última actualización: diciembre de 2026</p>
+        <h2>1. Responsable</h2>
+        <p>El responsable de este sitio web y de la app «zpayr» es <strong>René Ibald (zbilt.com)</strong>, Auf’m Hübeling 23, 56330 Kobern-Gondorf, Alemania, <a href="mailto:info@zbilt.com">info@zbilt.com</a> (véase el <a href="imprint.html">aviso legal</a>).</p>
+        <h2>2. Principio</h2>
+        <p>zpayr crea códigos QR que rellenan una transferencia SEPA normal en la app bancaria del pagador. La transferencia se realiza solo entre los bancos implicados. zpayr no es un proveedor de pagos y no recibe dinero ni datos de pago.</p>
+        <h2>3. Sitio web</h2>
+        <h3>3.1 Generador QR</h3>
+        <p>Lo que introduce (nombre, IBAN, BIC, importe, concepto) se procesa <strong>únicamente en su navegador</strong>. No se nos transmite ni se guarda.</p>
+        <h3>3.2 Entrega y registros del servidor</h3>
+        <p>Al abrir el sitio se tratan datos técnicamente necesarios: dirección IP, hora, página solicitada, referente, navegador y sistema operativo. Los destinatarios son Hostinger (alojamiento) y Cloudflare, Inc., EE. UU. (entrega y protección frente a ataques), por lo que puede haber transferencias de datos a EE. UU. La base jurídica es el art. 6.1.f RGPD (funcionamiento seguro y estable). Los registros se eliminan cuando dejan de ser necesarios para estos fines. Para las transferencias a EE. UU., Cloudflare está certificada según el Marco de Privacidad de Datos UE-EE. UU. (art. 45 RGPD).</p>
+        <h3>3.3 Fuentes y bibliotecas</h3>
+        <p>Las fuentes y bibliotecas están alojadas en nuestro propio sitio. No se establecen conexiones con Google ni con otros terceros para ello.</p>
+        <h3>3.4 Cookies y almacenamiento local</h3>
+        <p>No usamos cookies ni servicios de análisis o publicidad. Si cambia el tema de color, su elección se guarda en el almacenamiento local de su navegador (art. 25.2.2 TDDDG). Puede borrarla allí en cualquier momento.</p>
+        <h3>3.5 Contacto por correo electrónico</h3>
+        <p>Si nos escribe, tratamos sus datos para responderle (art. 6.1.b o f RGPD) y los eliminamos cuando ya no sean necesarios y no exista obligación de conservarlos.</p>
+        <h3>3.6 Apoyo mediante PayPal</h3>
+        <p>Los enlaces a PayPal solo transmiten datos cuando hace clic en ellos. El responsable del pago es PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxemburgo. PayPal nos comunica su nombre, su correo electrónico, el importe y el mensaje, si lo hay; los tratamos para la gestión y la contabilidad (art. 6.1.b y c RGPD).</p>
+        <h2>4. App (iOS / Android)</h2>
+        <h3>4.1 Datos bancarios</h3>
+        <p>El titular, IBAN, BIC, alias y prefijo de concepto de hasta dos cuentas se guardan solo en su dispositivo, en el almacenamiento protegido del sistema (Keychain / Keystore), y no se nos envían. Puede cambiarlos y borrarlos en la app. En Android se eliminan al desinstalar. iOS puede conservar entradas del Keychain tras la desinstalación; zpayr elimina esos restos en el primer inicio tras reinstalar.</p>
+        <h3>4.2 Historial</h3>
+        <p>Para mostrar el historial, la app guarda en su dispositivo los códigos creados (hora, importe, moneda, concepto, últimos cuatro caracteres del IBAN). Las entradas de más de 90 días se eliminan al crear un código nuevo. No recibimos estos datos.</p>
+        <h3>4.3 Copias de seguridad</h3>
+        <p>En Android la app está excluida de las copias del sistema. En iOS, los datos pueden estar incluidos en su propia copia (iCloud u ordenador); usted lo controla en los ajustes del sistema.</p>
+        <h3>4.4 Compras</h3>
+        <p>Actualmente la app no ofrece compras. El servicio previsto para ello (Adapty) no está activado y no recibe datos. Actualizaremos esta política antes de activarlo.</p>
+        <h3>4.5 Tiendas de apps</h3>
+        <p>Al descargar la app, Apple o Google tratan datos bajo su propia responsabilidad.</p>
+        <h2>5. Sus derechos</h2>
+        <p>Tiene derecho de acceso (art. 15 RGPD), rectificación (art. 16), supresión (art. 17), limitación (art. 18), portabilidad (art. 20) y a <strong>oponerse al tratamiento basado en intereses legítimos (art. 21)</strong>. Puede reclamar ante una autoridad de protección de datos (art. 77), en particular en su lugar de residencia (en España, la AEPD). La autoridad competente para nosotros es el Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz, Alemania. No se toman decisiones automatizadas.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.note">© 2026 Zbilt. zpayr ist kein Zahlungsanbieter und führt keine Zahlungen durch.</p>
+      <nav class="footer-nav" aria-label="Rechtliche Hinweise">
+        <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+        <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    try {
+      var t = localStorage.getItem('zpayr-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title.terms">Allgemeine Geschäftsbedingungen — zpayr</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n-content.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Zum Inhalt springen</a>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5,30 V20 A15,15 0 0 1 20,5 H30 M70,5 H80 A15,15 0 0 1 95,20 V30 M95,70 V80 A15,15 0 0 1 80,95 H70 M30,95 H20 A15,15 0 0 1 5,80 V70" stroke="var(--secondary)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="15" y="27" width="70" height="46" rx="8" fill="var(--text)"/>
+        <rect x="24" y="36" width="16" height="12" rx="3" fill="var(--secondary)"/>
+        <path d="M26,62 H42" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54,39 H74 L54,61 H74" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">zpayr</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html" data-i18n="nav.home">Start</a>
+      <a href="qr-generator.html" data-i18n="nav.generator">QR-Generator</a>
+      <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+      <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+      <select class="language-select" aria-label="Sprache wählen" data-i18n-aria-label="language.label">
+        <option value="de">DE</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="pl">PL</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema umschalten" data-i18n-aria-label="theme.toggleLabel">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="section legal-page">
+    <div class="container legal">
+      <!-- Every [bracketed] field must be filled in, in all three languages, before
+           publishing. Check with: node tool/check_website.js -->
+      <p class="notice legal-locale-notice" data-i18n="legal.notice">Maßgeblich ist die deutsche Fassung.</p>
+      <article lang="de" data-lang-block="de">
+        <h1>Nutzungsbedingungen</h1>
+        <p class="legal-meta">Stand: Dezember 2026</p>
+        <h2>§ 1 Geltungsbereich</h2>
+        <p>Diese Bedingungen gelten für die App „zpayr“ (iOS, Android) und den QR-Generator auf zpayr.com. Anbieter ist René Ibald (zbilt.com), Auf’m Hübeling 23, 56330 Kobern-Gondorf, <a href="mailto:info@zbilt.com">info@zbilt.com</a>.</p>
+        <h2>§ 2 Leistung</h2>
+        <p>zpayr erzeugt QR-Codes nach dem Standard EPC069-12 („GiroCode“) für SEPA-Überweisungen in Euro. Kompatible Banking-Apps füllen damit eine Überweisung vor.</p>
+        <p><strong>zpayr ist kein Zahlungsdienst.</strong> Insbesondere:</p>
+        <ul>
+        <li>führt, verarbeitet, hält oder überwacht zpayr keine Zahlungen oder Gelder;</li>
+        <li>wird die Überweisung allein von der Bank des Zahlenden auf dessen Freigabe ausgeführt;</li>
+        <li>kann zpayr nicht erkennen, ob eine Zahlung eingegangen ist.</li>
+        </ul>
+        <h2>§ 3 Kompatibilität</h2>
+        <p>Nicht jede Banking-App kann diese Codes lesen; das hängt von Land und Bank ab. Banken können Name und IBAN abgleichen und bei Abweichungen warnen.</p>
+        <h2>§ 4 Ihre Pflichten</h2>
+        <ul>
+        <li>Nutzen Sie nur Bankverbindungen, für die Sie Zahlungen empfangen dürfen.</li>
+        <li>Prüfen Sie Kontoinhaber, IBAN, Betrag und Verwendungszweck. SEPA-Überweisungen lassen sich meist nicht zurückholen.</li>
+        <li>Verwenden Sie zpayr nicht für rechtswidrige Zwecke, etwa Rechnungsbetrug, Identitätsmissbrauch oder Phishing.</li>
+        <li>Pflichten zu Rechnungen, Belegen, Kassenführung (in Österreich auch Registrierkassen- und Belegerteilungspflicht) und Steuern bleiben unberührt; zpayr ersetzt keine Kasse.</li>
+        </ul>
+        <h2>§ 5 Preis</h2>
+        <p>App und Web-Generator sind derzeit kostenlos, für private und geschäftliche Nutzung und ohne Begrenzung der Anzahl der Codes. Käufe werden derzeit nicht angeboten. Kostenpflichtige Funktionen gibt es künftig nur nach vorheriger Information und mit Ihrem ausdrücklichen Vertragsschluss.</p>
+        <h2>§ 6 Verfügbarkeit und Änderungen</h2>
+        <p>Wir können die kostenlosen Dienste weiterentwickeln, einschränken oder einstellen, auch durch ein späteres Nutzerkonto oder kostenpflichtige Funktionen. Über wesentliche Änderungen informieren wir vorab in der App oder auf der Website.</p>
+        <h2>§ 7 Haftung</h2>
+        <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Vertragspflichten, begrenzt auf den vorhersehbaren, vertragstypischen Schaden. Im Übrigen ist die Haftung ausgeschlossen. Gesetzliche Gewährleistungsrechte von Verbrauchern bleiben unberührt.</p>
+        <h2>§ 8 Rechte</h2>
+        <p>Rechte an App, Website und Marken verbleiben bei Zbilt. Die erzeugten QR-Codes dürfen Sie frei verwenden, zeigen und drucken.</p>
+        <h2>§ 9 Beendigung</h2>
+        <p>Sie können die Nutzung jederzeit durch Deinstallation beenden. Was dabei mit Ihren Daten geschieht, steht in der <a href="privacy-policy.html">Datenschutzerklärung</a>.</p>
+        <h2>§ 10 Schlussbestimmungen</h2>
+        <p>Es gilt deutsches Recht ohne das UN-Kaufrecht. <strong>Verbraucher behalten den Schutz der zwingenden Vorschriften des Staates, in dem sie ihren gewöhnlichen Aufenthalt haben,</strong> und die gesetzlichen Gerichtsstände. Gegenüber Kaufleuten ist Gerichtsstand der Sitz des Anbieters. Ist eine Bestimmung unwirksam, bleiben die übrigen gültig.</p>
+      </article>
+      <article lang="en" data-lang-block="en" hidden>
+        <h1>Terms of use</h1>
+        <p class="legal-meta">Last updated: December 2026</p>
+        <h2>1 Scope</h2>
+        <p>These terms apply to the “zpayr” app (iOS, Android) and the QR generator on zpayr.com. The provider is René Ibald (zbilt.com), Auf’m Hübeling 23, 56330 Kobern-Gondorf, <a href="mailto:info@zbilt.com">info@zbilt.com</a>.</p>
+        <h2>2 Service</h2>
+        <p>zpayr creates QR codes following the EPC069-12 standard (“GiroCode”) for SEPA transfers in euros. Compatible banking apps use them to pre-fill a transfer.</p>
+        <p><strong>zpayr is not a payment service.</strong> In particular:</p>
+        <ul>
+        <li>zpayr does not carry out, process, hold or monitor payments or funds;</li>
+        <li>the transfer is carried out solely by the payer’s bank once the payer approves it;</li>
+        <li>zpayr cannot tell whether a payment has arrived.</li>
+        </ul>
+        <h2>3 Compatibility</h2>
+        <p>Not every banking app can read these codes; it depends on the country and the bank. Banks may compare name and IBAN and warn if they do not match.</p>
+        <h2>4 Your obligations</h2>
+        <ul>
+        <li>Only use bank accounts for which you are entitled to receive payments.</li>
+        <li>Check account holder, IBAN, amount and reference. SEPA transfers usually cannot be recalled.</li>
+        <li>Do not use zpayr for unlawful purposes such as invoice fraud, identity misuse or phishing.</li>
+        <li>Your duties regarding invoices, receipts, cash registers and taxes are unaffected; zpayr does not replace a cash register.</li>
+        </ul>
+        <h2>5 Price</h2>
+        <p>The app and web generator are currently free, for private and business use, with no limit on the number of codes. No purchases are currently offered. Paid features will only be introduced after prior notice and with your express agreement.</p>
+        <h2>6 Availability and changes</h2>
+        <p>We may develop, restrict or discontinue the free services, including by introducing user accounts or paid features later. We will announce material changes in advance in the app or on the website.</p>
+        <h2>7 Liability</h2>
+        <p>We are liable without limit for intent and gross negligence, for injury to life, body or health, and under the German Product Liability Act. For slight negligence we are liable only for breach of essential contractual duties, limited to foreseeable damage typical for the contract. Any further liability is excluded. Consumers’ statutory warranty rights are unaffected.</p>
+        <h2>8 Rights</h2>
+        <p>Rights in the app, website and trademarks remain with Zbilt. You may freely use, show and print the QR codes you create.</p>
+        <h2>9 Ending use</h2>
+        <p>You can stop using zpayr at any time by uninstalling it. The <a href="privacy-policy.html">privacy policy</a> explains what happens to your data.</p>
+        <h2>10 Final provisions</h2>
+        <p>German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. <strong>Consumers keep the protection of the mandatory rules of the country where they habitually live</strong> and the statutory places of jurisdiction. For merchants, the place of jurisdiction is the provider’s place of business. If one provision is invalid, the others remain in force.</p>
+      </article>
+      <article lang="es" data-lang-block="es" hidden>
+        <h1>Términos de uso</h1>
+        <p class="legal-meta">Última actualización: diciembre de 2026</p>
+        <h2>1 Ámbito</h2>
+        <p>Estos términos se aplican a la app «zpayr» (iOS, Android) y al generador QR de zpayr.com. El proveedor es René Ibald (zbilt.com), Auf’m Hübeling 23, 56330 Kobern-Gondorf, <a href="mailto:info@zbilt.com">info@zbilt.com</a>.</p>
+        <h2>2 Servicio</h2>
+        <p>zpayr crea códigos QR según el estándar EPC069-12 («GiroCode») para transferencias SEPA en euros. Las apps bancarias compatibles los usan para rellenar una transferencia.</p>
+        <p><strong>zpayr no es un servicio de pago.</strong> En particular:</p>
+        <ul>
+        <li>zpayr no ejecuta, procesa, retiene ni supervisa pagos o fondos;</li>
+        <li>la transferencia la ejecuta únicamente el banco del pagador cuando este la autoriza;</li>
+        <li>zpayr no puede saber si un pago ha llegado.</li>
+        </ul>
+        <h2>3 Compatibilidad</h2>
+        <p>No todas las apps bancarias pueden leer estos códigos; depende del país y del banco. Los bancos pueden comparar nombre e IBAN y avisar si no coinciden.</p>
+        <h2>4 Sus obligaciones</h2>
+        <ul>
+        <li>Use solo cuentas bancarias en las que esté autorizado a recibir pagos.</li>
+        <li>Compruebe titular, IBAN, importe y concepto. Normalmente las transferencias SEPA no se pueden recuperar.</li>
+        <li>No use zpayr con fines ilícitos, como fraude con facturas, suplantación de identidad o phishing.</li>
+        <li>Sus obligaciones sobre facturas, recibos, cajas registradoras e impuestos no cambian; zpayr no sustituye a una caja registradora.</li>
+        </ul>
+        <h2>5 Precio</h2>
+        <p>La app y el generador web son actualmente gratuitos, para uso privado y profesional, sin límite de códigos. Actualmente no se ofrecen compras. Solo habrá funciones de pago tras aviso previo y con su aceptación expresa.</p>
+        <h2>6 Disponibilidad y cambios</h2>
+        <p>Podemos desarrollar, limitar o interrumpir los servicios gratuitos, incluso introduciendo más adelante cuentas de usuario o funciones de pago. Anunciaremos los cambios importantes con antelación en la app o en el sitio web.</p>
+        <h2>7 Responsabilidad</h2>
+        <p>Respondemos sin límite por dolo y negligencia grave, por daños a la vida, la integridad física o la salud y conforme a la ley alemana de responsabilidad por productos. En caso de negligencia leve, solo respondemos por el incumplimiento de obligaciones contractuales esenciales, con el límite del daño previsible y típico del contrato. Queda excluida cualquier otra responsabilidad. Los derechos legales de garantía de los consumidores no se ven afectados.</p>
+        <h2>8 Derechos</h2>
+        <p>Los derechos sobre la app, el sitio y las marcas pertenecen a Zbilt. Puede usar, mostrar e imprimir libremente los códigos QR que cree.</p>
+        <h2>9 Fin del uso</h2>
+        <p>Puede dejar de usar zpayr en cualquier momento desinstalando la app. La <a href="privacy-policy.html">política de privacidad</a> explica qué ocurre con sus datos.</p>
+        <h2>10 Disposiciones finales</h2>
+        <p>Se aplica la legislación alemana, excluida la Convención de las Naciones Unidas sobre compraventa internacional de mercaderías. <strong>Los consumidores conservan la protección de las normas imperativas del país donde residen habitualmente</strong> y los fueros legales. Frente a comerciantes, el fuero es el domicilio del proveedor. Si una disposición es inválida, las demás siguen vigentes.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.note">© 2026 Zbilt. zpayr ist kein Zahlungsanbieter und führt keine Zahlungen durch.</p>
+      <nav class="footer-nav" aria-label="Rechtliche Hinweise">
+        <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+        <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

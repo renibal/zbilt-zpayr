@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    try {
+      var t = localStorage.getItem('zpayr-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title.index">zpayr — Bezahlt per QR-Code. Ohne Kartengebühren.</title>
+  <meta name="description" content="zpayr macht aus deiner IBAN einen Scan-to-Pay-Code für eine normale SEPA-Überweisung. Kein Kartenleser und keine zpayr-Gebühr.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n-content.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Zum Inhalt springen</a>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5,30 V20 A15,15 0 0 1 20,5 H30 M70,5 H80 A15,15 0 0 1 95,20 V30 M95,70 V80 A15,15 0 0 1 80,95 H70 M30,95 H20 A15,15 0 0 1 5,80 V70" stroke="var(--secondary)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="15" y="27" width="70" height="46" rx="8" fill="var(--text)"/>
+        <rect x="24" y="36" width="16" height="12" rx="3" fill="var(--secondary)"/>
+        <path d="M26,62 H42" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54,39 H74 L54,61 H74" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">zpayr</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="qr-generator.html" data-i18n="nav.generator">QR-Generator</a>
+      <a href="#vorteile" data-i18n="nav.benefits">Vorteile</a>
+      <a href="#gruende" data-i18n="nav.why">Warum zpayr</a>
+      <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+      <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+      <select class="language-select" aria-label="Sprache wählen" data-i18n-aria-label="language.label">
+        <option value="de">DE</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="pl">PL</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema umschalten" data-i18n-aria-label="theme.toggleLabel">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+      <a class="nav-cta" href="qr-generator.html" data-i18n="nav.cta">Generator öffnen</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span>EPC069-12 &middot; SEPA &middot; GiroCode</p>
+            <h1 data-i18n-html="hero.title">Ein Code. <span class="accent">Dein Konto.</span><br>Keine Umwege.</h1>
+            <p class="lead" data-i18n-html="hero.lead">zpayr macht aus einer gewöhnlichen SEPA-Überweisung einen einfachen Scan-to-Pay-Moment. Deine Kundschaft scannt mit ihrer Banking-App — <strong>das Geld geht direkt an dein Konto.</strong></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-floating" href="qr-generator.html" data-i18n-html="hero.scan">QR-Code erstellen <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#gruende" data-i18n="hero.how">So funktioniert zpayr</a>
+            </div>
+            <div class="store-launches" role="group" aria-label="App-Store-Verfügbarkeit" data-i18n-aria-label="store.label">
+              <p data-i18n="store.soon">Demnächst verfügbar</p>
+              <div>
+                <span class="store-badge" aria-disabled="true">
+                  <span class="store-badge-icon" aria-hidden="true">▶</span>
+                  <span><small data-i18n="store.planned">Geplant für</small>Google Play</span>
+                </span>
+                <span class="store-badge" aria-disabled="true">
+                  <span class="store-badge-icon apple-icon" aria-hidden="true">●</span>
+                  <span><small data-i18n="store.planned">Geplant für</small>App Store</span>
+                </span>
+              </div>
+            </div>
+            <ul class="hero-facts">
+              <li data-i18n="fact.fee">Keine zpayr-Transaktionsgebühr</li>
+              <li data-i18n="fact.direct">Direkt auf dein Konto</li>
+              <li data-i18n="fact.account">Ohne Konto bei zpayr</li>
+            </ul>
+          </div>
+
+          <aside id="spenden" class="donation-card hero-donation" aria-label="zpayr über PayPal unterstützen" data-i18n-aria-label="donation.aria">
+            <div class="preview-topline"><span class="preview-live-dot"></span><span data-i18n="donation.eyebrow">zpayr unterstützen</span></div>
+            <p class="preview-title" data-i18n="donation.title">Freiwillige Unterstützung</p>
+            <p class="donation-text" data-i18n="donation.text">zpayr ist kostenlos und werbefrei. Wenn es dir hilft, kannst du die Entwicklung über PayPal unterstützen.</p>
+            <div class="donation-amounts">
+              <a class="btn btn-ghost" href="https://paypal.me/zbiltResumeBuilder/5EUR" target="_blank" rel="noopener noreferrer">5&nbsp;€</a>
+              <a class="btn btn-ghost" href="https://paypal.me/zbiltResumeBuilder/10EUR" target="_blank" rel="noopener noreferrer">10&nbsp;€</a>
+              <a class="btn btn-ghost" href="https://paypal.me/zbiltResumeBuilder/25EUR" target="_blank" rel="noopener noreferrer">25&nbsp;€</a>
+            </div>
+            <a class="btn btn-primary donation-other" href="https://paypal.me/zbiltResumeBuilder" target="_blank" rel="noopener noreferrer" data-i18n="donation.other">Anderer Betrag mit PayPal</a>
+            <p data-i18n="donation.note">Öffnet PayPal · keine Gegenleistung · nicht gemeinnützig, keine Spendenbescheinigung</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-bar" aria-label="zpayr Eigenschaften" data-i18n-aria-label="trust.label">
+      <div class="container trust-items">
+        <p><strong data-i18n="trust.flow">Dein Geldfluss</strong><span data-i18n="trust.flowText">Ohne Zwischenkonto</span></p>
+        <p><strong data-i18n="trust.price">Dein Preis</strong><span data-i18n="trust.priceText">Keine zpayr-Gebühr pro Zahlung</span></p>
+        <p><strong data-i18n="trust.data">Deine Daten</strong><span data-i18n="trust.dataText">Kein Tracking, keine Werbung</span></p>
+      </div>
+    </section>
+
+    <section id="gruende" class="section">
+      <div class="container">
+        <h2 data-i18n="why.title">Warum zpayr? Der Grundgedanke für Selbstständige und kleine Unternehmen.</h2>
+        <p class="section-lead" data-i18n-html="why.lead">Kartenleser, Payment-Links und Kassensysteme kosten oft Grundgebühr, Miete oder einen Anteil an jeder Zahlung. Eine <strong>SEPA-Überweisung kostet je nach Kontomodell wenig oder nichts.</strong> zpayr macht diesen Überweisungsweg scanbar — ohne Zwischeninstanz.</p>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3 data-i18n="why.c1">Der QR-Code füllt die Überweisung aus</h3>
+            <p data-i18n-html="why.c1Text">Nach dem EPC069-12-Standard („GiroCode“) enthält der Code Kontoinhaber, IBAN, Betrag und Verwendungszweck. Deine Kundschaft scannt ihn mit einer kompatiblen Banking-App, prüft die Angaben und gibt die Überweisung wie gewohnt frei.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="why.c2">Dein Konto, deine Kontrolle</h3>
+            <p data-i18n-html="why.c2Text">Es gibt kein zpayr-Zwischenkonto und keine Auszahlungsfristen: Das Geld geht direkt auf das Empfängerkonto, das du in der App festlegst. Wann es ankommt, bestimmen die beteiligten Banken.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="why.c3">Für alle, die Überweisungen erhalten</h3>
+            <p data-i18n-html="why.c3Text">Freiberufliche mit Rechnungen, Dienstleister vor Ort, Markthändler, Vereine, Vermieter — überall dort, wo bisher „überweise mir bitte“ gesagt wurde, erspart ein Code das Abtippen der IBAN.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vorteile" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="ben.title">Die Vorteile auf einen Blick</h2>
+        <div class="grid grid-2">
+          <ul class="check-list">
+            <li data-i18n-html="ben.1"><strong>Kein zpayr-Anteil.</strong> zpayr nimmt nichts von der Zahlung. Gebühren deiner Bank sind davon unabhängig.</li>
+            <li data-i18n-html="ben.2"><strong>Kein Kartenleser.</strong> Ein Smartphone genügt, um den Code zu zeigen. Im Web-Generator kannst du ihn auch als SVG speichern und drucken.</li>
+            <li data-i18n-html="ben.3"><strong>Schnell einsatzbereit.</strong> Kontodaten einmal hinterlegen, Betrag eintippen, Code zeigen. Zahlende brauchen nur eine Banking-App, die SEPA-QR-Codes lesen kann.</li>
+            <li data-i18n-html="ben.4"><strong>Datensparsam.</strong> Bankdaten liegen im geschützten Speicher deines Geräts (Keychain/Keystore). zpayr erhält sie nicht.</li>
+          </ul>
+          <ul class="check-list">
+            <li data-i18n-html="ben.5"><strong>Bis zu zwei Konten.</strong> Zum Beispiel privat und geschäftlich: Vor dem Erstellen wechselst du mit einem Tipp. Die Kontodaten selbst änderst du nur in den Einstellungen.</li>
+            <li data-i18n-html="ben.6"><strong>Rechnungsbezogen.</strong> Ein Verwendungszweck mit wiederkehrendem Präfix (z.&nbsp;B. <code>INV-</code>) hilft beim Zuordnen im Kontoauszug.</li>
+            <li data-i18n-html="ben.7"><strong>Offline erzeugt.</strong> Die App erstellt den Code ohne Internetverbindung. Zum Bezahlen braucht die Banking-App deiner Kundschaft Netz.</li>
+            <li data-i18n-html="ben.8"><strong>Offener Standard.</strong> EPC069-12 ist ein europäischer SEPA-Standard — keine Bindung an zpayr.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-i18n="where.title">Wo die Codes funktionieren</h2>
+        <p class="section-lead" data-i18n-html="where.text">zpayr richtet sich zuerst an Deutschland und Österreich: Dort lesen viele Banking-Apps den GiroCode bzw. EPC-QR-Code. In anderen SEPA-Ländern hängt es von der Bank ab — bitte vorher mit einer kleinen Zahlung testen. Codes sind immer in Euro; Zahlungen in Pfund, Franken oder Dollar sind nicht möglich. Banken im Euroraum vergleichen außerdem Name und IBAN: Trage den Kontoinhaber genau so ein, wie er bei deiner Bank hinterlegt ist. Ob eine Echtzeitüberweisung ausgeführt wird, wählt der Zahlende in seiner Banking-App; der QR-Code-Standard sieht dafür kein Feld vor.</p>
+      </div>
+    </section>
+
+    <section class="section data-safety">
+      <div class="container data-safety-layout">
+        <div>
+          <p class="eyebrow"><span></span><span data-i18n="data.eyebrow">Datensparsam konzipiert</span></p>
+          <h2 data-i18n="data.title">Deine Zahlungsdaten gehören nicht in eine Werbeplattform.</h2>
+          <p class="section-lead" data-i18n-html="data.lead">zpayr erzeugt Codes lokal auf dem Gerät. Wir führen keine Zahlungen aus, speichern keine Bankdaten auf eigenen Servern und bauen keine Profile.</p>
+        </div>
+        <div class="data-safety-card">
+          <div class="privacy-icon" aria-hidden="true">✓</div>
+          <h3 data-i18n="data.card">Klare Datenwege statt Datensammeln</h3>
+          <ul class="check-list">
+            <li data-i18n-html="data.1"><strong>Web-Generator:</strong> Eingaben bleiben im Browser.</li>
+            <li data-i18n-html="data.2"><strong>App:</strong> Bankverbindung liegt verschlüsselt im Keychain bzw. Keystore deines Geräts.</li>
+            <li data-i18n-html="data.3"><strong>Website:</strong> Keine Cookies, keine Analyse- oder Werbenetzwerke, keine extern geladenen Schriften.</li>
+          </ul>
+          <p class="data-safety-link"><a href="privacy-policy.html" data-i18n-html="data.link">Datenschutzerklärung ansehen <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 data-i18n="how.title">So funktioniert es</h2>
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="how.1">1 · Konto festlegen</h3>
+            <p data-i18n="how.1Text">Name, IBAN, optional BIC — einmal in den Einstellungen gespeichert, gilt für jeden Code.</p>
+          </li>
+          <li>
+            <h3 data-i18n="how.2">2 · Code erzeugen</h3>
+            <p data-i18n="how.2Text">Betrag und Verwendungszweck eintippen. zpayr baut daraus den EPC-QR-Code, ohne Internetverbindung.</p>
+          </li>
+          <li>
+            <h3 data-i18n="how.3">3 · Scannen lassen</h3>
+            <p data-i18n="how.3Text">Deine Kundin scannt mit ihrer Banking-App, prüft die vorausgefüllte Überweisung und bestätigt. Ob das Geld eingegangen ist, siehst du auf deinem Konto, nicht in zpayr.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="try.title">Probier den Generator aus</h2>
+        <p class="section-lead" data-i18n="try.text">Der QR-Generator auf dieser Website arbeitet wie die App: Alles läuft in deinem Browser, deine Eingaben werden nicht übertragen.</p>
+        <p><a class="btn btn-primary" href="qr-generator.html" data-i18n="try.cta">Zum QR-Generator</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.note">© 2026 Zbilt. zpayr ist kein Zahlungsanbieter und führt keine Zahlungen durch.</p>
+      <nav class="footer-nav" aria-label="Rechtliche Hinweise">
+        <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+        <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

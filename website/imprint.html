@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    try {
+      var t = localStorage.getItem('zpayr-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title.imprint">Impressum — zpayr</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n-content.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Zum Inhalt springen</a>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5,30 V20 A15,15 0 0 1 20,5 H30 M70,5 H80 A15,15 0 0 1 95,20 V30 M95,70 V80 A15,15 0 0 1 80,95 H70 M30,95 H20 A15,15 0 0 1 5,80 V70" stroke="var(--secondary)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="15" y="27" width="70" height="46" rx="8" fill="var(--text)"/>
+        <rect x="24" y="36" width="16" height="12" rx="3" fill="var(--secondary)"/>
+        <path d="M26,62 H42" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54,39 H74 L54,61 H74" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">zpayr</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html" data-i18n="nav.home">Start</a>
+      <a href="qr-generator.html" data-i18n="nav.generator">QR-Generator</a>
+      <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+      <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      <select class="language-select" aria-label="Sprache wählen" data-i18n-aria-label="language.label">
+        <option value="de">DE</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="pl">PL</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema umschalten" data-i18n-aria-label="theme.toggleLabel">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="section legal-page">
+    <div class="container legal">
+      <!-- Every [bracketed] field must be filled in, in all three languages, before
+           publishing. Check with: node tool/check_website.js -->
+      <p class="notice legal-locale-notice" data-i18n="legal.notice">Maßgeblich ist die deutsche Fassung.</p>
+      <article lang="de" data-lang-block="de">
+        <h1>Impressum</h1>
+        <p class="legal-meta">Stand: Dezember 2026</p>
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>René Ibald (zbilt.com)<br>Auf’m Hübeling 23<br>56330 Kobern-Gondorf<br>Deutschland</p>
+        <h2>Kontakt</h2>
+        <p>E-Mail: <a href="mailto:info@zbilt.com">info@zbilt.com</a></p>
+        <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <p>René Ibald (zbilt.com)<br>Auf’m Hübeling 23<br>56330 Kobern-Gondorf</p>
+        <h2>Verbraucherstreitbeilegung</h2>
+        <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        <h2>Kein Zahlungsdienst</h2>
+        <p>zpayr erzeugt QR-Codes für SEPA-Überweisungen. zpayr führt keine Zahlungen aus, nimmt keine Gelder entgegen und ist kein Zahlungsdienstleister.</p>
+        <h2>Haftung für Links</h2>
+        <p>Für Inhalte externer Websites ist deren Betreiber verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir den Link umgehend.</p>
+        <h2>Urheberrecht</h2>
+        <p>Die Inhalte dieser Website unterliegen dem deutschen Urheberrecht. Eine Verwertung außerhalb der gesetzlichen Grenzen bedarf unserer Zustimmung. Mit dem Generator erzeugte QR-Codes dürfen Sie frei verwenden, auch geschäftlich.</p>
+      </article>
+      <article lang="en" data-lang-block="en" hidden>
+        <h1>Legal notice</h1>
+        <p class="legal-meta">Last updated: December 2026</p>
+        <h2>Information under Section 5 of the German Digital Services Act (DDG)</h2>
+        <p>René Ibald (zbilt.com)<br>Auf’m Hübeling 23<br>56330 Kobern-Gondorf<br>Germany</p>
+        <h2>Contact</h2>
+        <p>E-mail: <a href="mailto:info@zbilt.com">info@zbilt.com</a></p>
+        <h2>Responsible for content under Section 18(2) MStV</h2>
+        <p>René Ibald (zbilt.com)<br>Auf’m Hübeling 23<br>56330 Kobern-Gondorf</p>
+        <h2>Consumer dispute resolution</h2>
+        <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+        <h2>Not a payment service</h2>
+        <p>zpayr creates QR codes for SEPA transfers. zpayr does not carry out payments, does not accept funds and is not a payment service provider.</p>
+        <h2>Liability for links</h2>
+        <p>The operators of external websites are responsible for their content. If we learn of an infringement, we will remove the link promptly.</p>
+        <h2>Copyright</h2>
+        <p>The content of this website is protected by German copyright law. Use beyond the statutory limits requires our consent. You may freely use QR codes created with the generator, including for business.</p>
+      </article>
+      <article lang="es" data-lang-block="es" hidden>
+        <h1>Aviso legal</h1>
+        <p class="legal-meta">Última actualización: diciembre de 2026</p>
+        <h2>Información según el artículo 5 de la Ley alemana de Servicios Digitales (DDG)</h2>
+        <p>René Ibald (zbilt.com)<br>Auf’m Hübeling 23<br>56330 Kobern-Gondorf<br>Alemania</p>
+        <h2>Contacto</h2>
+        <p>Correo electrónico: <a href="mailto:info@zbilt.com">info@zbilt.com</a></p>
+        <h2>Responsable del contenido según el artículo 18, apartado 2, MStV</h2>
+        <p>René Ibald (zbilt.com)<br>Auf’m Hübeling 23<br>56330 Kobern-Gondorf</p>
+        <h2>Resolución de litigios de consumo</h2>
+        <p>No estamos dispuestos ni obligados a participar en procedimientos ante una entidad de resolución de litigios de consumo.</p>
+        <h2>No es un servicio de pago</h2>
+        <p>zpayr crea códigos QR para transferencias SEPA. zpayr no ejecuta pagos, no recibe fondos y no es un proveedor de servicios de pago.</p>
+        <h2>Responsabilidad por enlaces</h2>
+        <p>Los titulares de los sitios web externos son responsables de su contenido. Si conocemos una infracción, retiraremos el enlace sin demora.</p>
+        <h2>Derechos de autor</h2>
+        <p>El contenido de este sitio está protegido por la legislación alemana de derechos de autor. Todo uso más allá de los límites legales requiere nuestro consentimiento. Puedes usar libremente los códigos QR creados con el generador, también con fines comerciales.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.note">© 2026 Zbilt. zpayr ist kein Zahlungsanbieter und führt keine Zahlungen durch.</p>
+      <nav class="footer-nav" aria-label="Rechtliche Hinweise">
+        <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+        <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

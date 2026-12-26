@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    try {
+      var t = localStorage.getItem('zpayr-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title.generator">QR-Generator — zpayr</title>
+  <meta name="description" content="Erzeuge einen scan-to-pay EPC-QR-Code (GiroCode) direkt im Browser. Alle Daten bleiben auf deinem Gerät — es wird nichts übertragen.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/vendor/qrcode-generator-2.0.4.js" defer></script>
+  <script src="js/i18n-content.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/epc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Zum Inhalt springen</a>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5,30 V20 A15,15 0 0 1 20,5 H30 M70,5 H80 A15,15 0 0 1 95,20 V30 M95,70 V80 A15,15 0 0 1 80,95 H70 M30,95 H20 A15,15 0 0 1 5,80 V70" stroke="var(--secondary)" stroke-width="7" stroke-linecap="round"/>
+        <rect x="15" y="27" width="70" height="46" rx="8" fill="var(--text)"/>
+        <rect x="24" y="36" width="16" height="12" rx="3" fill="var(--secondary)"/>
+        <path d="M26,62 H42" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M54,39 H74 L54,61 H74" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">zpayr</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html" data-i18n="nav.home">Start</a>
+      <a href="index.html#vorteile" data-i18n="nav.benefits">Vorteile</a>
+      <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+      <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+      <select class="language-select" aria-label="Sprache wählen" data-i18n-aria-label="language.label">
+        <option value="de">DE</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option><option value="nl">NL</option><option value="pl">PL</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema umschalten" data-i18n-aria-label="theme.toggleLabel">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="section generator-page">
+    <div class="container">
+      <p class="eyebrow"><span></span><span data-i18n="gen.eyebrow">Privat im Browser erzeugt</span></p>
+      <h1 data-i18n="gen.title">EPC-QR-Generator</h1>
+      <p class="section-lead" data-i18n="gen.lead">Kontoinhaber, IBAN und Betrag eingeben — der QR-Code entsteht vollständig in deinem Browser. Deine Eingaben werden nicht übertragen und nicht gespeichert.</p>
+
+      <div class="qr-layout">
+        <form id="qr-form" class="generator-form" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="gen.name">Kontoinhaber *</label>
+            <input id="f-name" type="text" maxlength="70" autocomplete="off" placeholder="Max Mustermann" required aria-describedby="h-name">
+            <p class="hint" id="h-name" data-i18n="gen.nameHint">Genau wie bei der Bank hinterlegt. Die Bank des Zahlenden gleicht Name und IBAN ab.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-iban" data-i18n="gen.iban">IBAN *</label>
+            <input id="f-iban" type="text" autocapitalize="characters" autocomplete="off" placeholder="DE89 3704 0044 0532 0130 00" required aria-describedby="h-iban">
+            <p class="hint" id="h-iban" data-i18n="gen.ibanHint">IBAN aus einem SEPA-Land; Länge und Prüfziffer werden kontrolliert.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-bic" data-i18n="gen.bic">BIC / SWIFT (optional)</label>
+            <input id="f-bic" type="text" maxlength="11" autocomplete="off" placeholder="COBADEFFXXX">
+            <p class="hint" data-i18n="gen.bicHint">Innerhalb der EU/des EWR nicht nötig; manche Banking-Apps zeigen sie noch an.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-amount" data-i18n="gen.amount">Betrag in EUR *</label>
+            <input id="f-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="42,50" required aria-describedby="h-amount">
+            <p class="hint" id="h-amount" data-i18n="gen.amountHint">Ohne Tausenderpunkt, z.&nbsp;B. 1234,56.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-reference" data-i18n="gen.reference">Verwendungszweck (optional)</label>
+            <textarea id="f-reference" maxlength="140" rows="2" placeholder="INV-2026-0815"></textarea>
+            <p class="hint" data-i18n="gen.referenceHint">Erscheint auf dem Kontoauszug, z.&nbsp;B. als Rechnungsnummer.</p>
+          </div>
+
+          <button class="btn btn-primary" type="submit" data-i18n="gen.submit">QR-Code erzeugen</button>
+        </form>
+
+        <div class="qr-preview">
+          <div class="qr-frame" id="qr-output" data-rendered="0" aria-live="polite">
+            <p class="qr-placeholder" data-i18n="gen.placeholder">Die Vorschau erscheint hier, sobald das Formular vollständig ausgefüllt ist.</p>
+          </div>
+          <div class="qr-actions">
+            <button class="btn btn-primary" id="download-btn" type="button" disabled data-i18n="gen.download">Als SVG speichern</button>
+            <button class="btn btn-ghost" id="reset-btn" type="button" data-i18n="gen.reset">Zurücksetzen</button>
+          </div>
+          <p class="hint" id="support-line" hidden><a href="https://paypal.me/zbiltResumeBuilder" target="_blank" rel="noopener noreferrer" data-i18n="gen.support">zpayr ist kostenlos. Wenn es dir geholfen hat, kannst du es über PayPal unterstützen.</a></p>
+          <div class="payload-box" id="payload" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="hint generator-disclaimer" data-i18n="gen.disclaimer">Hinweis: Die QR-Codes sind immer in EUR (EPC069-12-Standard). zpayr führt keine Zahlungen aus — die Überweisung wird von der Bank des Zahlenden bearbeitet.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.note">© 2026 Zbilt. zpayr ist kein Zahlungsanbieter und führt keine Zahlungen durch.</p>
+      <nav class="footer-nav" aria-label="Rechtliche Hinweise">
+        <a href="imprint.html" data-i18n="nav.imprint">Impressum</a>
+        <a href="privacy-policy.html" data-i18n="nav.privacy">Datenschutz</a>
+        <a href="eula.html" data-i18n="nav.terms">AGB</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/qr-generator.js" defer></script>
+</body>
+</html>
